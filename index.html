@@ -9,7 +9,47 @@
   <script>
     var par = new URLSearchParams(new URL(window.location.href).search)
     if (par.has("id")) {
-      if (par.get("id") == "")
+      if (par.get("id") == "5years") {
+document.body.innerHTML = ""
+var set = document.createElement("span")
+set.innerHTML = "Jun 1 '19"
+set.id = "data"
+document.body.appendChild(set)
+document.body.style.backgroundColor = "#000000"
+document.body.style.fontFamily = "monospace"
+document.body.style.color = "#ffffff"
+document.body.style.minHeight = "100dvh"
+var a = document.createElement("input")
+a.type = "range"
+a.min = "0"
+a.max = "2922"
+a.value = "0"
+a.style.width = "2923px"
+a.oninput = () => {
+  let b = new Date((1559347200+Number(a.value)*86400)*1000)
+  let c = document.getElementById("data")
+  let d = (start, current, up) => {
+    let da = new Date(start)
+    let db = new Date(current)
+    db = new Date(Date.UTC(db.getUTCFullYear()-(da.getUTCMonth() > db.getUTCMonth() || (da.getUTCMonth() == db.getUTCMonth() && da.getUTCDate() > db.getUTCDate()))+up, da.getUTCMonth(), da.getUTCDate()))
+    return db
+  }
+  c.innerHTML = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[b.getUTCMonth()]+" "+b.getUTCDate()+" '"+b.getUTCFullYear()%100
+  let e = [
+    [0,255,0],
+    [255,191,255],
+    [0,255,255],
+    [255,0,0],
+    [255,127,0],
+    [127,0,255],
+    [255,191,0],
+    [191,191,191],
+    [0,0,0]
+  ]
+  document.body.style.background = "linear-gradient(180deg, #"+e[d(1559347200000, b.getTime(), 0).getUTCFullYear()-2019].map(v => Math.round(v*Math.sin((b.getTime()-d(1559347200000, b.getTime(), 0).getTime())/(d(1559347200000, b.getTime(), 1).getTime()-d(1559347200000, b.getTime(), 0).getTime())*Math.PI))).map(v => "0123456789abcdef"[Math.floor(v/16)]+"0123456789abcdef"[v%16]).join("")+" 0%, #000000 100%)"
+}
+document.body.appendChild(a)
+      }
     }
   </script>
 </body>
