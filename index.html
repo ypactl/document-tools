@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DOCUMENT TOOLS</title>
   <style>
-    body {
+    html {
       background: linear-gradient(180deg, #000000 0%, #007f00 12.5%, #7f5f7f 25%, #007f7f 37.5%, #7f0000 50%, #7f3f00 62.5%, #3f007f 75%, #7f5f00 87.5%, #000000 100%);
       font-family: "Trebuchet MS", "Menlo", monospace;
       color: #ffffff;
@@ -59,6 +59,24 @@ a.oninput = () => {
   document.body.style.background = "linear-gradient(180deg, #"+e[d(1559347200000, b.getTime(), 0).getUTCFullYear()-2019].map(v => Math.round(v*Math.sin((b.getTime()-d(1559347200000, b.getTime(), 0).getTime())/(d(1559347200000, b.getTime(), 1).getTime()-d(1559347200000, b.getTime(), 0).getTime())*Math.PI))).map(v => "0123456789abcdef"[Math.floor(v/16)]+"0123456789abcdef"[v%16]).join("")+" 0%, #000000 100%)"
 }
 document.body.appendChild(a)
+      }
+      if (par.get("id") == "scroll") {
+var a = 0
+setInterval(() => {
+  a += Math.floor(document.body.scrollLeft/150)-25
+  document.body.scrollLeft = (document.body.scrollLeft%150+150)%150+3750
+  document.body.innerHTML = ""
+  for (let i = 0; i < 50; i++) {
+    let b = document.createElement("button")
+    b.style.position = "fixed"
+    b.style.left = (i*150)+"px"
+    b.style.top = "0px"
+    b.style.width = "150px"
+    b.style.height = "150px"
+    b.innerHTML = i+a
+    document.body.appendChild(b)
+  }
+}, 1)
       }
     }
   </script>
