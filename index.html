@@ -73,11 +73,6 @@ setInterval(() => {
   document.body.innerHTML = ""
   for (let i = 0; i < 50; i++) {
     let b = document.createElement("button")
-    b.style.position = "fixed"
-    b.style.left = (i*150)+"px"
-    b.style.top = "0px"
-    b.style.width = "150px"
-    b.style.height = "150px"
     b.innerHTML = BigInt(i)+a
     document.body.appendChild(b)
   }
