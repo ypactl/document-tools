@@ -64,6 +64,9 @@ document.body.appendChild(a)
       }
       if (par.get("id") == "scroll") {
 var a = 0n
+document.body.scrollLeft = 3750
+document.body.style.width = "7500px"
+document.body.style.height = "150px"
 setInterval(() => {
   a += BigInt(Math.floor(document.body.scrollLeft/150)-25)
   document.body.scrollLeft = (document.body.scrollLeft%150+150)%150+3750
