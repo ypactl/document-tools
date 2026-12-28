@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DOCUMENT TOOLS</title>
   <style>
-    html {
+    body {
       background: linear-gradient(180deg, #000000 0%, #007f00 12.5%, #7f5f7f 25%, #007f7f 37.5%, #7f0000 50%, #7f3f00 62.5%, #3f007f 75%, #7f5f00 87.5%, #000000 100%);
       font-family: "Trebuchet MS", "Menlo", monospace;
       color: #ffffff;
@@ -16,6 +16,8 @@
   <h1>Everything about documents in this website, you can find here.</h1>
   <h2><a href="https://ypactl.github.io/document-tools?id=5years">5YEARS backgrounds</a></h2>
   <p>Not so "5 years", is it? It's planned to be 8 years, but 5YEARS actually has a meaning.</p>
+    <h2><a href="https://ypactl.github.io/document-tools?id=scroll">Infinite Scroll</a></h2>
+  <p>Scroll infinitely as far as you like. You may never reach an end throughout it all.</p>
   <script>
     var par = new URLSearchParams(new URL(window.location.href).search)
     if (par.has("id")) {
@@ -61,9 +63,9 @@ a.oninput = () => {
 document.body.appendChild(a)
       }
       if (par.get("id") == "scroll") {
-var a = 0
+var a = 0n
 setInterval(() => {
-  a += Math.floor(document.body.scrollLeft/150)-25
+  a += BigInt(Math.floor(document.body.scrollLeft/150)-25)
   document.body.scrollLeft = (document.body.scrollLeft%150+150)%150+3750
   document.body.innerHTML = ""
   for (let i = 0; i < 50; i++) {
@@ -73,7 +75,7 @@ setInterval(() => {
     b.style.top = "0px"
     b.style.width = "150px"
     b.style.height = "150px"
-    b.innerHTML = i+a
+    b.innerHTML = BigInt(i)+a
     document.body.appendChild(b)
   }
 }, 1)
