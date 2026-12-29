@@ -66,18 +66,18 @@ document.body.appendChild(a)
 document.body.innerHTML = ""
 var div = document.createElement("div")
 document.body.appendChild(div)
-var a = 0n
-div.scrollLeft = 3750
+var a = 128n
+div.scrollLeft = 19200
 div.style.minWidth = "1500px"
 div.style.height = "150px"
 div.style.overflowX = "scroll"
 div.style.overflowY = "hidden"
 div.style.whiteSpace = "nowrap"
 setInterval(() => {
-  a += BigInt(Math.floor(div.scrollLeft/150)-25)
-  div.scrollLeft = (div.scrollLeft%150+150)%150+3750
+  a += BigInt(Math.floor(div.scrollLeft/150)-128)
+  div.scrollLeft = (div.scrollLeft%150+150)%150+19200
   div.innerHTML = ""
-  for (let i = 0; i < 50; i++) {
+  for (let i = 0; i < 256; i++) {
     let b = document.createElement("button")
     b.style.width = "150px"
     b.style.height = "150px"
