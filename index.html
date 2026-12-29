@@ -63,20 +63,24 @@ a.oninput = () => {
 document.body.appendChild(a)
       }
       if (par.get("id") == "scroll") {
+var div = document.createElementById("div")
+document.body.appendChild(div)
 var a = 0n
-document.body.scrollLeft = 3750
-document.body.width = "7500px"
-document.body.height = "150px"
+div.scrollLeft = 3750
+div.style.minWidth = "1500px"
+div.style.height = "150px"
+div.overflowX = "auto"
+div.overflowY = "hidden"
 setInterval(() => {
-  a += BigInt(Math.floor(document.body.scrollLeft/150)-25)
-  document.body.scrollLeft = (document.body.scrollLeft%150+150)%150+3750
-  document.body.innerHTML = ""
+  a += BigInt(Math.floor(div.scrollLeft/150)-25)
+  div.scrollLeft = (div.scrollLeft%150+150)%150+3750
+  div.innerHTML = ""
   for (let i = 0; i < 50; i++) {
     let b = document.createElement("button")
     b.style.width = "150px"
     b.style.height = "150px"
     b.innerHTML = BigInt(i)+a
-    document.body.appendChild(b)
+    div.appendChild(b)
   }
 }, 1)
       }
